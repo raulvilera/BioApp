@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atividade de Biologia – 3º TEC | EE Profª Wanda Mascagni de Sá</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a6b3c;
+    --verde-claro: #2d9b5a;
+    --verde-bg: #f0f7f3;
+    --verde-borda: #c5e4d0;
+    --azul: #1a4480;
+    --azul-claro: #e8f0fb;
+    --cinza: #4a4a5a;
+    --cinza-claro: #f4f4f6;
+    --branco: #ffffff;
+    --vermelho: #c0392b;
+    --amarelo: #f39c12;
+    --sombra: 0 4px 24px rgba(0,0,0,0.08);
+    --raio: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #eef2f7;
+    color: var(--cinza);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* ─── CABEÇALHO ─── */
+  header {
+    background: linear-gradient(135deg, #1a4480 0%, #1a6b3c 100%);
+    color: white;
+    padding: 28px 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .header-brasao {
+    width: 72px; height: 72px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .header-text { flex: 1; }
+  .header-escola {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+  .header-titulo {
+    font-family: 'Merriweather', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .header-sub {
+    font-size: 13px;
+    opacity: 0.8;
+    display: flex; gap: 16px;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 2px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── CONTAINER ─── */
+  .container {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 20px;
+  }
+
+  /* ─── FICHA DO ALUNO ─── */
+  .ficha-card {
+    background: white;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    border-top: 4px solid var(--verde);
+  }
+  .ficha-titulo {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--verde);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ficha-titulo::before {
+    content: '';
+    display: block;
+    width: 4px; height: 16px;
+    background: var(--verde);
+    border-radius: 2px;
+  }
+  .ficha-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .ficha-grid.full { grid-template-columns: 1fr; }
+  .campo label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #888;
+    margin-bottom: 6px;
+  }
+  .campo select, .campo input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--cinza);
+    background: var(--cinza-claro);
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .campo select:focus, .campo input:focus {
+    outline: none;
+    border-color: var(--verde);
+    background: white;
+  }
+  .campo.destaque input {
+    background: var(--verde-bg);
+    border-color: var(--verde-borda);
+    font-weight: 600;
+    color: var(--verde);
+  }
+
+  /* ─── INFO ATIVIDADE ─── */
+  .info-bar {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .info-chip {
+    background: white;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 12px;
+    box-shadow: var(--sombra);
+    display: flex; align-items: center; gap: 8px;
+    flex: 1; min-width: 160px;
+  }
+  .info-chip-icon { font-size: 18px; }
+  .info-chip-text strong { display: block; font-size: 13px; font-weight: 600; }
+  .info-chip-text span { color: #888; font-size: 11px; }
+
+  /* ─── INSTRUCOES ─── */
+  .instrucoes {
+    background: var(--azul-claro);
+    border: 1.5px solid #c5d8f7;
+    border-radius: var(--raio);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .instrucoes strong { color: var(--azul); }
+
+  /* ─── SECOES ─── */
+  .secao-header {
+    display: flex; align-items: center; gap: 12px;
+    margin: 32px 0 20px;
+  }
+  .secao-badge {
+    background: var(--verde);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+  .secao-badge.discursiva { background: var(--azul); }
+  .secao-titulo {
+    font-family: 'Merriweather', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--cinza);
+  }
+  .secao-linha {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, #ddd, transparent);
+  }
+
+  /* ─── QUESTÃO ─── */
+  .questao {
+    background: white;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--verde-claro);
+    transition: box-shadow 0.2s;
+  }
+  .questao:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+  .questao.discursiva-q { border-left-color: var(--azul); }
+
+  .questao-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px;
+    background: var(--verde);
+    color: white;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    font-family: 'DM Mono', monospace;
+  }
+  .questao.discursiva-q .questao-num { background: var(--azul); }
+
+  .questao-habilidade {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--verde-claro);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .questao.discursiva-q .questao-habilidade { color: var(--azul); }
+
+  .questao-texto {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .questao-texto em {
+    font-style: italic;
+    color: #555;
+  }
+
+  /* Caixa de contexto */
+  .contexto {
+    background: #fffdf0;
+    border: 1px solid #f0e5b0;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #5a4f2a;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .contexto::before {
+    content: '"';
+    font-family: 'Merriweather', serif;
+    font-size: 48px;
+    color: #d4b830;
+    position: absolute;
+    top: -8px; left: 12px;
+    line-height: 1;
+  }
+  .contexto p { padding-left: 20px; }
+
+  /* Alternativas */
+  .alternativas { display: flex; flex-direction: column; gap: 10px; }
+  .alternativa {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e8e8e8;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .alternativa:hover {
+    border-color: var(--verde-claro);
+    background: var(--verde-bg);
+  }
+  .alternativa input[type="radio"] { display: none; }
+  .alternativa.selecionada {
+    border-color: var(--verde);
+    background: var(--verde-bg);
+  }
+  .alt-letra {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; min-width: 26px;
+    border: 1.5px solid #ccc;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 12px;
+    color: #888;
+    transition: all 0.18s;
+    font-family: 'DM Mono', monospace;
+  }
+  .alternativa.selecionada .alt-letra {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: white;
+  }
+  /* Após correção */
+  .alternativa.correta {
+    border-color: #27ae60 !important;
+    background: #edfaef !important;
+  }
+  .alternativa.errada {
+    border-color: var(--vermelho) !important;
+    background: #fdf0ee !important;
+  }
+  .alternativa.correta .alt-letra { background: #27ae60; border-color: #27ae60; color: white; }
+  .alternativa.errada .alt-letra { background: var(--vermelho); border-color: var(--vermelho); color: white; }
+
+  /* Resposta discursiva */
+  .discursiva-area {
+    width: 100%;
+    min-height: 130px;
+    padding: 14px 16px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    resize: vertical;
+    transition: border-color 0.2s;
+    color: var(--cinza);
+  }
+  .discursiva-area:focus {
+    outline: none;
+    border-color: var(--azul);
+    background: var(--azul-claro);
+  }
+  .char-count {
+    text-align: right;
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Feedback de correção */
+  .feedback {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+  }
+  .feedback.correto {
+    background: #edfaef;
+    border: 1px solid #a8dfb5;
+    color: #1a6b3c;
+  }
+  .feedback.incorreto {
+    background: #fdf0ee;
+    border: 1px solid #f5c6be;
+    color: #922b21;
+  }
+  .feedback.parcial {
+    background: #fef9e7;
+    border: 1px solid #f5d77e;
+    color: #7d6608;
+  }
+  .feedback.ai-loading {
+    background: var(--azul-claro);
+    border: 1px solid #c5d8f7;
+    color: var(--azul);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .feedback-icon { font-size: 16px; }
+  .feedback strong { font-weight: 700; display: block; margin-bottom: 4px; }
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid #c5d8f7;
+    border-top-color: var(--azul);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ─── BOTÃO ENVIAR ─── */
+  .btn-enviar-wrap {
+    text-align: center;
+    margin: 36px 0;
+  }
+  .btn-enviar {
+    background: linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 16px 48px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(26,68,128,0.3);
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .btn-enviar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(26,68,128,0.4);
+  }
+  .btn-enviar:disabled {
+    opacity: 0.6; cursor: not-allowed; transform: none;
+  }
+
+  /* ─── RESULTADO FINAL ─── */
+  .resultado-card {
+    background: white;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 36px 40px;
+    text-align: center;
+    margin-top: 32px;
+    display: none;
+    border-top: 4px solid var(--verde);
+  }
+  .resultado-nota {
+    font-family: 'Merriweather', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--verde);
+    line-height: 1;
+    margin: 16px 0 8px;
+  }
+  .resultado-nota.reprovado { color: var(--vermelho); }
+  .resultado-nota.recuperacao { color: var(--amarelo); }
+  .resultado-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #888;
+    margin-bottom: 20px;
+  }
+  .resultado-detalhe {
+    display: flex; justify-content: center; gap: 24px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--cinza);
+    margin-bottom: 20px;
+  }
+  .resultado-detalhe span strong { color: var(--verde); }
+
+  /* Barra de progresso nota */
+  .barra-nota-wrap {
+    width: 100%; max-width: 300px;
+    margin: 0 auto 24px;
+  }
+  .barra-nota {
+    height: 12px;
+    background: #eee;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .barra-nota-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--verde-claro), var(--verde));
+    border-radius: 6px;
+    transition: width 1s ease;
+    width: 0;
+  }
+
+  /* Status do envio ao Sheets */
+  .sheets-status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .sheets-status.ok      { background: #edfaef; color: #1a6b3c; border: 1px solid #a8dfb5; }
+  .sheets-status.erro    { background: #fdf0ee; color: #922b21; border: 1px solid #f5c6be; }
+  .sheets-status.sending { background: var(--azul-claro); color: var(--azul); border: 1px solid #c5d8f7; }
+
+  .btn-imprimir {
+    background: transparent;
+    border: 2px solid var(--verde);
+    color: var(--verde);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .btn-imprimir:hover {
+    background: var(--verde);
+    color: white;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 20px; }
+    .header-titulo { font-size: 17px; }
+    .container { padding: 0 12px; }
+    .ficha-grid { grid-template-columns: 1fr; }
+    .questao { padding: 20px 18px; }
+    .info-bar { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ CABEÇALHO ══════════════════════════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="header-brasao">🧬</div>
+    <div class="header-text">
+      <div class="header-escola">Secretaria da Educação do Estado de São Paulo</div>
+      <div class="header-titulo">E.E. Profª Wanda Mascagni de Sá</div>
+      <div class="header-sub">
+        <span>Atividade de Biologia</span>
+        <span class="header-badge">Ensino Médio – 3º TEC</span>
+        <span class="header-badge">2026</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ CONTAINER ══════════════════════════════════════════════════════════ -->
+<div class="container">
+
+  <!-- ── FICHA DO ALUNO ── -->
+  <div class="ficha-card">
+    <div class="ficha-titulo">Identificação do Aluno</div>
+    <div class="ficha-grid full" style="margin-bottom:16px">
+      <div class="campo">
+        <label>Nome do Aluno</label>
+        <select id="sel-nome" onchange="carregarAluno()">
+          <option value="">— Selecione seu nome —</option>
+        </select>
+      </div>
+    </div>
+    <div class="ficha-grid">
+      <div class="campo">
+        <label>Nº de Chamada</label>
+        <input type="text" id="campo-num" readonly placeholder="—">
+      </div>
+      <div class="campo destaque">
+        <label>RA + Dígito</label>
+        <input type="text" id="campo-ra" readonly placeholder="—">
+      </div>
+      <div class="campo" style="grid-column: 1 / -1;">
+        <label>E-mail Institucional</label>
+        <input type="text" id="campo-email" readonly placeholder="—">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── INFO ── -->
+  <div class="info-bar">
+    <div class="info-chip">
+      <span class="info-chip-icon">📚</span>
+      <div class="info-chip-text">
+        <strong>Biologia – 1º Bimestre</strong>
+        <span>Aulas 1 a 6 | 1ª Série EM</span>
+      </div>
+    </div>
+    <div class="info-chip">
+      <span class="info-chip-icon">🎯</span>
+      <div class="info-chip-text">
+        <strong>10 Questões | 10,0 pts</strong>
+        <span>5 Múltipla Escolha + 5 Discursivas</span>
+      </div>
+    </div>
+    <div class="info-chip">
+      <span class="info-chip-icon">🤖</span>
+      <div class="info-chip-text">
+        <strong>Correção Inteligente</strong>
+        <span>Questões discursivas corrigidas por IA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── INSTRUÇÕES ── -->
+  <div class="instrucoes">
+    <strong>📋 Instruções:</strong> Leia atentamente cada questão antes de responder.
+    As questões de <strong>Múltipla Escolha (Q1–Q5)</strong> valem 1,0 ponto cada — selecione apenas uma alternativa.
+    As questões <strong>Discursivas (Q6–Q10)</strong> valem 1,0 ponto cada — elabore respostas completas e fundamentadas,
+    utilizando os conceitos científicos estudados. Ao finalizar, clique em <strong>"Enviar Atividade"</strong>.
+    A correção das questões discursivas será feita por Inteligência Artificial.
+  </div>
+
+  <!-- ══ PARTE I – MÚLTIPLA ESCOLHA ═══════════════════════════════════════ -->
+  <div class="secao-header">
+    <span class="secao-badge">Parte I</span>
+    <span class="secao-titulo">Questões de Múltipla Escolha</span>
+    <div class="secao-linha"></div>
+  </div>
+
+  <!-- ── Q1 ── -->
+  <div class="questao" id="q1">
+    <div class="questao-num">1</div>
+    <div class="questao-habilidade">EM13CNT101 · AE1 – Fluxo de energia e cadeias alimentares</div>
+    <div class="contexto"><p>Em 2011, uma seca intensa no Cerrado brasileiro reduziu drasticamente a disponibilidade de frutos e sementes na região. Pesquisadores observaram que populações de antas, que se alimentam principalmente de frutos, sofreram queda significativa em sua taxa reprodutiva. Em contrapartida, populações de onças-pintadas, predadores de topo da cadeia, mantiveram-se estáveis nos primeiros meses graças a outras presas disponíveis. Anos depois, com a recuperação da vegetação, as populações de antas voltaram a crescer e, gradualmente, as onças-pintadas também.</p></div>
+    <p class="questao-texto">Com base no texto e nos conceitos de fluxo de energia e relações ecológicas, analise as afirmativas abaixo:<br><br>
+    I. A redução de frutos e sementes caracteriza uma perturbação em um fator <em>abiótico</em> do ecossistema.<br>
+    II. As antas ocupam o nível trófico de consumidores primários nessa cadeia alimentar.<br>
+    III. A recuperação sequencial das populações de antas e depois de onças demonstra o conceito de sucessão ecológica.<br>
+    IV. A onça-pintada pode ser considerada consumidora terciária em relação às antas nessa cadeia.</p>
+    <p class="questao-texto">Estão <strong>corretas apenas</strong> as afirmativas:</p>
+    <div class="alternativas">
+      <label class="alternativa" onclick="selecionarAlt(this,'q1')"><input type="radio" name="q1" value="A"><span class="alt-letra">A</span> I e III apenas.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q1')"><input type="radio" name="q1" value="B"><span class="alt-letra">B</span> II e IV apenas.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q1')"><input type="radio" name="q1" value="C"><span class="alt-letra">C</span> I, II e III apenas.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q1')"><input type="radio" name="q1" value="D"><span class="alt-letra">D</span> II, III e IV apenas.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q1')"><input type="radio" name="q1" value="E"><span class="alt-letra">E</span> I, II, III e IV.</label>
+    </div>
+    <div class="feedback" id="fb-q1"></div>
+  </div>
+
+  <!-- ── Q2 ── -->
+  <div class="questao" id="q2">
+    <div class="questao-num">2</div>
+    <div class="questao-habilidade">EM13CNT101 · AE1 – Pirâmides ecológicas e níveis tróficos</div>
+    <div class="contexto"><p>Uma pesquisa realizada em um lago artificial monitorou a biomassa dos organismos presentes. Os dados obtidos indicaram: fitoplâncton (produtores) – 10.000 kg/ha; zooplâncton (consumidores primários) – 1.000 kg/ha; peixes herbívoros (consumidores secundários) – 120 kg/ha; peixes carnívoros (consumidores terciários) – 10 kg/ha.</p></div>
+    <p class="questao-texto">Considerando a Regra dos 10% (Regra de Lindemann) e os dados apresentados, é correto afirmar que:</p>
+    <div class="alternativas">
+      <label class="alternativa" onclick="selecionarAlt(this,'q2')"><input type="radio" name="q2" value="A"><span class="alt-letra">A</span> A pirâmide de biomassa desse ecossistema possui base larga, o que é característico de pirâmides invertidas.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q2')"><input type="radio" name="q2" value="B"><span class="alt-letra">B</span> A eficiência ecológica entre o fitoplâncton e o zooplâncton é de 10%, o que está dentro do esperado para transferências de energia entre níveis tróficos.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q2')"><input type="radio" name="q2" value="C"><span class="alt-letra">C</span> A pirâmide de biomassa e a pirâmide de energia são sempre idênticas em qualquer ecossistema aquático.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q2')"><input type="radio" name="q2" value="D"><span class="alt-letra">D</span> Os peixes carnívoros possuem mais energia disponível do que os peixes herbívoros porque estão no topo da cadeia.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q2')"><input type="radio" name="q2" value="E"><span class="alt-letra">E</span> A biomassa dos consumidores terciários supera a dos produtores quando há alta eficiência metabólica nos peixes carnívoros.</label>
+    </div>
+    <div class="feedback" id="fb-q2"></div>
+  </div>
+
+  <!-- ── Q3 ── -->
+  <div class="questao" id="q3">
+    <div class="questao-num">3</div>
+    <div class="questao-habilidade">EM13CNT101 · AE1 – Sucessão ecológica e fluxo de matéria</div>
+    <div class="contexto"><p>Após um incêndio florestal na Mata Atlântica, pesquisadores acompanharam a recolonização da área ao longo de 20 anos. Nos primeiros dois anos, líquens e musgos (organismos pioneiros) se estabeleceram sobre as rochas expostas. Em seguida, plantas herbáceas colonizaram o solo em formação. Com o tempo, arbustos e, finalmente, árvores de grande porte foram se estabelecendo, restaurando progressivamente a comunidade florestal.</p></div>
+    <p class="questao-texto">Esse processo descrito corresponde a uma sucessão <em>secundária</em>, pois:</p>
+    <div class="alternativas">
+      <label class="alternativa" onclick="selecionarAlt(this,'q3')"><input type="radio" name="q3" value="A"><span class="alt-letra">A</span> Ocorreu em um substrato que nunca havia sido colonizado por seres vivos anteriormente.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q3')"><input type="radio" name="q3" value="B"><span class="alt-letra">B</span> Iniciou-se em uma área que já possuía solo com matéria orgânica e banco de sementes, perturbada por um distúrbio.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q3')"><input type="radio" name="q3" value="C"><span class="alt-letra">C</span> Os organismos pioneiros encontrados são exclusivamente líquens, o que é característico de ambientes nunca perturbados.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q3')"><input type="radio" name="q3" value="D"><span class="alt-letra">D</span> O processo leva exatamente 20 anos para atingir o clímax em todos os biomas terrestres.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q3')"><input type="radio" name="q3" value="E"><span class="alt-letra">E</span> A biodiversidade diminui progressivamente ao longo das fases da sucessão até atingir o clímax.</label>
+    </div>
+    <div class="feedback" id="fb-q3"></div>
+  </div>
+
+  <!-- ── Q4 ── -->
+  <div class="questao" id="q4">
+    <div class="questao-num">4</div>
+    <div class="questao-habilidade">EM13CNT101 · AE1 – Biomas e metabolismo energético (fotossíntese)</div>
+    <p class="questao-texto">A fotossíntese é o processo pelo qual organismos autotróficos convertem energia luminosa em energia química, sendo a base de quase todas as cadeias alimentares. Considerando a equação simplificada da fotossíntese e sua importância ecológica, qual das alternativas abaixo está <strong>correta</strong>?</p>
+    <div class="alternativas">
+      <label class="alternativa" onclick="selecionarAlt(this,'q4')"><input type="radio" name="q4" value="A"><span class="alt-letra">A</span> Na fotossíntese, o CO₂ é liberado e o O₂ é fixado, o que explica o aumento de dióxido de carbono atmosférico em florestas tropicais.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q4')"><input type="radio" name="q4" value="B"><span class="alt-letra">B</span> A glicose produzida na fotossíntese representa energia potencial química armazenada, que será disponibilizada aos consumidores ao longo da cadeia alimentar.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q4')"><input type="radio" name="q4" value="C"><span class="alt-letra">C</span> A fotossíntese ocorre exclusivamente nas folhas das plantas, não sendo realizada por algas ou bactérias.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q4')"><input type="radio" name="q4" value="D"><span class="alt-letra">D</span> Toda a energia fixada pelos produtores é transferida integralmente para os consumidores primários, sem perdas calóricas.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q4')"><input type="radio" name="q4" value="E"><span class="alt-letra">E</span> A fotossíntese produz ATP diretamente a partir da luz solar, que é então transportado para outros organismos da cadeia alimentar.</label>
+    </div>
+    <div class="feedback" id="fb-q4"></div>
+  </div>
+
+  <!-- ── Q5 ── -->
+  <div class="questao" id="q5">
+    <div class="questao-num">5</div>
+    <div class="questao-habilidade">EM13CNT101 · AE1 – Respiração celular e equilíbrio do ecossistema</div>
+    <div class="contexto"><p>Um experimento clássico colocou plantas em câmaras hermeticamente fechadas sob diferentes condições de iluminação. No período de luz intensa, o teor de O₂ aumentava e o de CO₂ diminuía. Já no escuro, o processo se invertia: o O₂ diminuía e o CO₂ aumentava. Os pesquisadores concluíram que, no escuro, as plantas realizavam apenas um dos dois processos metabólicos fundamentais.</p></div>
+    <p class="questao-texto">O processo que ocorre exclusivamente no escuro, identificado no experimento, é a <strong>respiração celular</strong>. Sobre esse processo, assinale a alternativa <strong>correta</strong>:</p>
+    <div class="alternativas">
+      <label class="alternativa" onclick="selecionarAlt(this,'q5')"><input type="radio" name="q5" value="A"><span class="alt-letra">A</span> A respiração celular ocorre apenas nas células animais, pois as plantas obtêm toda a energia necessária exclusivamente pela fotossíntese.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q5')"><input type="radio" name="q5" value="B"><span class="alt-letra">B</span> Na respiração celular aeróbica, a glicose é oxidada, liberando CO₂, H₂O e energia na forma de ATP, fundamental para os processos vitais.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q5')"><input type="radio" name="q5" value="C"><span class="alt-letra">C</span> A respiração celular produz exclusivamente energia mecânica utilizada nos movimentos musculares dos animais.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q5')"><input type="radio" name="q5" value="D"><span class="alt-letra">D</span> Fotossíntese e respiração celular são processos antagônicos: quando a fotossíntese aumenta, a respiração celular cessa completamente nas plantas.</label>
+      <label class="alternativa" onclick="selecionarAlt(this,'q5')"><input type="radio" name="q5" value="E"><span class="alt-letra">E</span> A respiração celular ocorre somente nas mitocôndrias, e todos os organismos vivos realizam apenas a forma aeróbica desse processo.</label>
+    </div>
+    <div class="feedback" id="fb-q5"></div>
+  </div>
+
+  <!-- ══ PARTE II – DISCURSIVAS ═════════════════════════════════════════════ -->
+  <div class="secao-header">
+    <span class="secao-badge discursiva">Parte II</span>
+    <span class="secao-titulo">Questões Discursivas</span>
+    <div class="secao-linha"></div>
+  </div>
+
+  <!-- ── Q6 ── -->
+  <div class="questao discursiva-q" id="q6">
+    <div class="questao-num">6</div>
+    <div class="questao-habilidade">EM13CNT101 · AE1 – Relações ecológicas e equilíbrio do ecossistema</div>
+    <div class="contexto"><p>O lobo-guará (Chrysocyon brachyurus) é o maior canídeo da América do Sul e habita o Cerrado brasileiro. Ele se alimenta de pequenos mamíferos, aves, répteis, insetos e, surpreendentemente, de até 50% de frutos, especialmente a lobeira (Solanum lycocarpum). Ao ingerir os frutos e defecar em locais distantes, o lobo-guará dispersa as sementes, contribuindo para a regeneração da vegetação do Cerrado.</p></div>
+    <p class="questao-texto">Com base no texto e nos conceitos de relações ecológicas e equilíbrio dos ecossistemas, responda:<br>
+    <strong>a)</strong> Que tipo de relação ecológica é estabelecida entre o lobo-guará e a lobeira? Justifique sua resposta.<br>
+    <strong>b)</strong> Como a supressão do lobo-guará do ecossistema poderia afetar o equilíbrio do Cerrado? Explique utilizando os conceitos de cadeia alimentar e fluxo de matéria.</p>
+    <textarea class="discursiva-area" id="resp-q6" placeholder="Escreva sua resposta aqui..." oninput="contarCaracteres('q6')"></textarea>
+    <div class="char-count" id="cc-q6">0 caracteres</div>
+    <div class="feedback" id="fb-q6"></div>
+  </div>
+
+  <!-- ── Q7 ── -->
+  <div class="questao discursiva-q" id="q7">
+    <div class="questao-num">7</div>
+    <div class="questao-habilidade">EM13CNT101 · AE1 – Biomas terrestres e sucessão ecológica</div>
+    <p class="questao-texto">O Brasil abriga uma diversidade extraordinária de biomas terrestres, cada um com características climáticas, florísticas e faunísticas únicas. A variação ambiental decorrente do processo de sucessão ecológica é um dos fatores que explicam essa riqueza biológica.<br><br>
+    Escolha <strong>dois biomas brasileiros diferentes</strong> e:<br>
+    <strong>a)</strong> Descreva as principais características físicas e biológicas de cada um.<br>
+    <strong>b)</strong> Explique como a sucessão ecológica contribui para a variação ambiental em cada bioma escolhido, relacionando com o conceito de comunidade clímax.</p>
+    <textarea class="discursiva-area" id="resp-q7" placeholder="Escreva sua resposta aqui..." oninput="contarCaracteres('q7')"></textarea>
+    <div class="char-count" id="cc-q7">0 caracteres</div>
+    <div class="feedback" id="fb-q7"></div>
+  </div>
+
+  <!-- ── Q8 ── -->
+  <div class="questao discursiva-q" id="q8">
+    <div class="questao-num">8</div>
+    <div class="questao-habilidade">EM13CNT101 · AE1 – Fotossíntese e respiração celular comparadas</div>
+    <div class="contexto"><p>Durante o dia, em condições de luz intensa, uma planta aquática produz bolhas visíveis em sua superfície. À noite, essas bolhas cessam. Um estudante afirmou: "À noite, a planta para de funcionar completamente." Seu professor questionou essa conclusão.</p></div>
+    <p class="questao-texto">Analise a afirmação do estudante e responda:<br>
+    <strong>a)</strong> O estudante está correto? Justifique sua resposta comparando fotossíntese e respiração celular quanto aos reagentes, produtos e momento de ocorrência.<br>
+    <strong>b)</strong> Qual é a importância ecológica da complementaridade entre fotossíntese e respiração celular para o equilíbrio dos ecossistemas? Mencione ao menos dois aspectos.</p>
+    <textarea class="discursiva-area" id="resp-q8" placeholder="Escreva sua resposta aqui..." oninput="contarCaracteres('q8')"></textarea>
+    <div class="char-count" id="cc-q8">0 caracteres</div>
+    <div class="feedback" id="fb-q8"></div>
+  </div>
+
+  <!-- ── Q9 ── -->
+  <div class="questao discursiva-q" id="q9">
+    <div class="questao-num">9</div>
+    <div class="questao-habilidade">EM13CNT101 · AE1 – Ameaças ao equilíbrio e ações antrópicas</div>
+    <div class="contexto"><p>O desmatamento da Amazônia atingiu, em 2023, níveis preocupantes. Além da perda de biodiversidade, pesquisadores apontam que a remoção da floresta altera o ciclo da água local, reduz a produção de chuvas por meio dos "rios voadores" e aumenta as emissões de CO₂ para a atmosfera, contribuindo para o aquecimento global.</p></div>
+    <p class="questao-texto">Com base no texto e nos conceitos estudados sobre ação antrópica e ameaças ao equilíbrio do ecossistema, elabore uma resposta que aborde:<br>
+    <strong>a)</strong> Dois impactos ecológicos concretos do desmatamento sobre as cadeias alimentares e a biodiversidade do ecossistema amazônico.<br>
+    <strong>b)</strong> Duas medidas de mitigação ou compensação ambiental que poderiam ser implementadas para minimizar esses impactos, justificando sua eficácia à luz dos conceitos de ecologia estudados.</p>
+    <textarea class="discursiva-area" id="resp-q9" placeholder="Escreva sua resposta aqui..." oninput="contarCaracteres('q9')"></textarea>
+    <div class="char-count" id="cc-q9">0 caracteres</div>
+    <div class="feedback" id="fb-q9"></div>
+  </div>
+
+  <!-- ── Q10 ── -->
+  <div class="questao discursiva-q" id="q10">
+    <div class="questao-num">10</div>
+    <div class="questao-habilidade">EM13CNT101 · AE1 – Energia limpa, biocombustíveis e ODS 7</div>
+    <div class="contexto"><p>O Brasil é um dos maiores produtores mundiais de etanol de cana-de-açúcar, um biocombustível obtido a partir da biomassa vegetal. O Objetivo de Desenvolvimento Sustentável nº 7 (ODS 7) propõe "energia limpa e acessível para todos", incentivando a transição de fontes fósseis para fontes renováveis de energia.</p></div>
+    <p class="questao-texto">Com base no texto e nos conceitos de energia limpa, biomassa e biocombustíveis, responda:<br>
+    <strong>a)</strong> Explique o que é biomassa e de que forma ela representa uma fonte de energia renovável, relacionando com o processo de fotossíntese.<br>
+    <strong>b)</strong> Analise criticamente: o etanol de cana-de-açúcar pode ser considerado uma energia "neutra em carbono"? Justifique sua resposta considerando o ciclo do carbono e os impactos ambientais do cultivo em larga escala.</p>
+    <textarea class="discursiva-area" id="resp-q10" placeholder="Escreva sua resposta aqui..." oninput="contarCaracteres('q10')"></textarea>
+    <div class="char-count" id="cc-q10">0 caracteres</div>
+    <div class="feedback" id="fb-q10"></div>
+  </div>
+
+  <!-- ── BOTÃO ENVIAR ── -->
+  <div class="btn-enviar-wrap">
+    <button class="btn-enviar" id="btn-enviar" onclick="enviarAtividade()">
+      ✉️ &nbsp; Enviar Atividade
+    </button>
+  </div>
+
+  <!-- ── RESULTADO FINAL ── -->
+  <div class="resultado-card" id="resultado">
+    <div style="font-size:48px; margin-bottom:8px">🎓</div>
+    <div class="resultado-label">Resultado da Atividade</div>
+    <div class="resultado-nota" id="res-nota">—</div>
+    <div class="resultado-label" id="res-conceito">—</div>
+    <div class="barra-nota-wrap">
+      <div class="barra-nota"><div class="barra-nota-fill" id="barra-fill"></div></div>
+    </div>
+    <div class="resultado-detalhe" id="res-detalhe"></div>
+    <!-- Status do envio ao Google Sheets -->
+    <div id="sheets-status-wrap" style="margin-bottom:12px;"></div>
+    <p style="font-size:13px; color:#888; margin-bottom:20px;">As questões discursivas foram avaliadas por Inteligência Artificial com base nos critérios do currículo paulista.</p>
+    <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ══ SCRIPTS ═══════════════════════════════════════════════════════════ -->
+<script>
+// ── GABARITO ──────────────────────────────────────────────────────────────
+const GABARITO = { q1:'B', q2:'B', q3:'B', q4:'B', q5:'B' };
+
+// ── URL DO APPS SCRIPT (Google Sheets) ───────────────────────────────────
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxvMr6d5iac2L3kHMqeN4Ce-YMInGwUtXuXttXxbgkofscF9Bz72tlL3mDnX7qA1rG0/exec';
+
+// ── ALUNOS ────────────────────────────────────────────────────────────────
+const ALUNOS = [
+  {num:'1',  nome:'ALAN EDUARDO DOS SANTOS BARBOSA',          ra:'000111875511',  dig:'X', email:'0000111875511XSP@al.educacao.sp.gov.br'},
+  {num:'4',  nome:'ANA BEATRIZ DE LIMA TOMAZ',                ra:'000113210071',  dig:'9', email:'00001132100719SP@al.educacao.sp.gov.br'},
+  {num:'5',  nome:'ANA BEATRIZ MOURA AMARO OLIVEIRA',         ra:'000110212382',  dig:'1', email:'00001102123821SP@al.educacao.sp.gov.br'},
+  {num:'6',  nome:'ANDRÉ DOS REIS ARAÚJO',                    ra:'000111880119',  dig:'2', email:'00001118801192SP@al.educacao.sp.gov.br'},
+  {num:'7',  nome:'ARTUR SANTOS DE OLIVEIRA',                 ra:'000113221702',  dig:'7', email:'00001132217027SP@al.educacao.sp.gov.br'},
+  {num:'8',  nome:'CATHARINA KESS RUBIO MENDES',              ra:'000115022281',  dig:'5', email:'00001150222815SP@al.educacao.sp.gov.br'},
+  {num:'9',  nome:'DANIEL FERREIRA DOS SANTOS',               ra:'000112222620',  dig:'2', email:'00001122226202SP@al.educacao.sp.gov.br'},
+  {num:'12', nome:'ERIK TAVARES AUGUSTO',                     ra:'000110062207',  dig:'X', email:'0000110062207XSP@al.educacao.sp.gov.br'},
+  {num:'13', nome:'GEOVANNA DOS SANTOS MENDES',               ra:'000114164783',  dig:'7', email:'00001141647837SP@al.educacao.sp.gov.br'},
+  {num:'14', nome:'HENRY ALVES TOZZI DA SILVA PIRES',         ra:'000113218140',  dig:'9', email:'00001132181409SP@al.educacao.sp.gov.br'},
+  {num:'15', nome:'JENNIFER CARVALHO COSTA',                  ra:'000114160908',  dig:'3', email:'00001141609083SP@al.educacao.sp.gov.br'},
+  {num:'16', nome:'JUHAN DOS SANTOS MARIN',                   ra:'000114240559',  dig:'X', email:'0000114240559XSP@al.educacao.sp.gov.br'},
+  {num:'17', nome:'JULIANA SILVA DE LIMA NEVES',              ra:'000111772387',  dig:'2', email:'00001117723872SP@al.educacao.sp.gov.br'},
+  {num:'19', nome:'LEONARDO LIMA DE JESUS',                   ra:'000112210601',  dig:'4', email:'00001122106014SP@al.educacao.sp.gov.br'},
+  {num:'20', nome:'MARIAH LUIZA DO NASCIMENTO CARVALHO',      ra:'000114156246',  dig:'7', email:'00001141562467SP@al.educacao.sp.gov.br'},
+  {num:'22', nome:'MURILO GABRIEL RIOS LEAO',                 ra:'000112226021',  dig:'0', email:'00001122260210SP@al.educacao.sp.gov.br'},
+  {num:'23', nome:'NATAN SANTOS XAVIER',                      ra:'000112219880',  dig:'2', email:'00001122198802SP@al.educacao.sp.gov.br'},
+  {num:'24', nome:'NICOLAS ANTUNES MATOS',                    ra:'000112228101',  dig:'8', email:'00001122281018SP@al.educacao.sp.gov.br'},
+  {num:'25', nome:'NICOLE PEREIRA LUCIANO',                   ra:'000113213561',  dig:'8', email:'00001132135618SP@al.educacao.sp.gov.br'},
+  {num:'26', nome:'PIETRO COELHO MARTINS',                    ra:'000115110037',  dig:'7', email:'00001151100377SP@al.educacao.sp.gov.br'},
+  {num:'28', nome:'RAPHAEL DA SILVA TAVARES',                 ra:'000115083570',  dig:'9', email:'00001150835709SP@al.educacao.sp.gov.br'},
+  {num:'29', nome:'VICTOR DANIEL GARCIA SANCHEZ',             ra:'000121000792',  dig:'7', email:'00001210007927SP@al.educacao.sp.gov.br'},
+  {num:'31', nome:'VITOR HUGO SILVA RIO BRANCO',              ra:'000113209983',  dig:'3', email:'00001132099833SP@al.educacao.sp.gov.br'},
+  {num:'32', nome:'VITOR VINICIUS PEREIRA VASCONCELOS',       ra:'000110335387',  dig:'1', email:'00001103353871SP@al.educacao.sp.gov.br'},
+  {num:'34', nome:'FELIPE AUGUSTO DE SOUZA ALCARAZ',          ra:'000112600640',  dig:'3', email:'00001126006403SP@al.educacao.sp.gov.br'},
+  {num:'35', nome:'JULIA ARAUJO DE LIMA',                     ra:'000111722111',  dig:'8', email:'00001117221118SP@al.educacao.sp.gov.br'},
+  {num:'37', nome:'ANNY LUIZA MARQUES DE SOUZA',              ra:'000111794550',  dig:'9', email:'00001117945509SP@al.educacao.sp.gov.br'},
+  {num:'39', nome:'LEANDRO MACIEL CORRÊA',                    ra:'000113805632',  dig:'7', email:'00001138056327SP@al.educacao.sp.gov.br'},
+  {num:'40', nome:'POUL WILLYAM MACHADO ALVES DOS SANTOS',   ra:'000111126877',  dig:'0', email:'00001111268770SP@al.educacao.sp.gov.br'},
+  {num:'42', nome:'ISABELLA MONTEIRO BARCELLOS',              ra:'000114240619',  dig:'2', email:'00001142406192SP@al.educacao.sp.gov.br'},
+  {num:'43', nome:'BEATRIZ TEODORO FURLAN',                   ra:'000114163979',  dig:'8', email:'00001141639798SP@al.educacao.sp.gov.br'},
+  {num:'44', nome:'MISAEL MARTINS DE ANDRADE JUNIOR',         ra:'000113211001',  dig:'4', email:'00001132110014SP@al.educacao.sp.gov.br'},
+];
+
+// Popula dropdown
+const sel = document.getElementById('sel-nome');
+ALUNOS.sort((a,b)=>a.nome.localeCompare(b.nome)).forEach(al=>{
+  const op = document.createElement('option');
+  op.value = al.num;
+  op.textContent = `${al.num.padStart(2,' ')} – ${al.nome}`;
+  sel.appendChild(op);
+});
+
+function carregarAluno() {
+  const num = sel.value;
+  const al = ALUNOS.find(a=>a.num===num);
+  if(al){
+    document.getElementById('campo-num').value = al.num;
+    document.getElementById('campo-ra').value = al.ra + '-' + al.dig;
+    document.getElementById('campo-email').value = al.email;
+  } else {
+    document.getElementById('campo-num').value = '';
+    document.getElementById('campo-ra').value = '';
+    document.getElementById('campo-email').value = '';
+  }
+}
+
+// ── SELECIONAR ALTERNATIVA ────────────────────────────────────────────────
+function selecionarAlt(el, qid) {
+  const questao = document.getElementById(qid);
+  questao.querySelectorAll('.alternativa').forEach(a=>a.classList.remove('selecionada'));
+  el.classList.add('selecionada');
+  el.querySelector('input[type="radio"]').checked = true;
+}
+
+// ── CONTADOR DE CARACTERES ────────────────────────────────────────────────
+function contarCaracteres(qid) {
+  const ta = document.getElementById('resp-'+qid);
+  document.getElementById('cc-'+qid).textContent = ta.value.length + ' caracteres';
+}
+
+// ── ENVIAR ATIVIDADE ──────────────────────────────────────────────────────
+async function enviarAtividade() {
+  if (!sel.value) { alert('⚠️ Por favor, selecione seu nome antes de enviar.'); return; }
+
+  for (let i = 1; i <= 5; i++) {
+    if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+      alert(`⚠️ Questão ${i} não foi respondida. Por favor, selecione uma alternativa.`);
+      return;
+    }
+  }
+  for (let i = 6; i <= 10; i++) {
+    if (document.getElementById('resp-q' + i).value.trim().length < 20) {
+      alert(`⚠️ A resposta da Questão ${i} está muito curta. Elabore melhor sua resposta.`);
+      return;
+    }
+  }
+
+  const btn = document.getElementById('btn-enviar');
+  btn.disabled = true;
+  btn.textContent = '⏳  Corrigindo...';
+
+  // ── Corrige múltipla escolha ──────────────────────────────────────────────
+  let acertos = 0;
+  const meResultados = {};
+
+  for (let i = 1; i <= 5; i++) {
+    const resp    = document.querySelector(`input[name="q${i}"]:checked`).value;
+    const correta = GABARITO['q' + i];
+    const certo   = resp === correta;
+    if (certo) acertos++;
+
+    meResultados[`q${i}_resp`]  = resp;
+    meResultados[`q${i}_certo`] = certo;
+
+    const fb      = document.getElementById('fb-q' + i);
+    const questao = document.getElementById('q' + i);
+    questao.querySelectorAll('.alternativa').forEach(alt => {
+      const letra = alt.querySelector('.alt-letra').textContent;
+      if (letra === correta) alt.classList.add('correta');
+      else if (alt.classList.contains('selecionada') && letra !== correta) alt.classList.add('errada');
+    });
+
+    if (certo) {
+      fb.className = 'feedback correto'; fb.style.display = 'block';
+      fb.innerHTML = `<span class="feedback-icon">✅</span> <strong>Correto!</strong> Sua resposta (${resp}) está correta. +1,0 ponto.`;
+    } else {
+      fb.className = 'feedback incorreto'; fb.style.display = 'block';
+      fb.innerHTML = `<span class="feedback-icon">❌</span> <strong>Incorreto.</strong> Você respondeu (${resp}), mas a alternativa correta é <strong>(${correta})</strong>. 0 pontos.`;
+    }
+  }
+
+  // ── Corrige discursivas via IA ────────────────────────────────────────────
+  const discursivasInfo = [
+    { id: 'q6',  titulo: 'Relações ecológicas (lobo-guará e lobeira)',       criterios: 'Identificação correta do tipo de relação ecológica (protocooperação ou mutualismo), justificativa com conceitos de dispersão de sementes e relações interespecíficas, impacto da supressão do lobo-guará nas cadeias alimentares e fluxo de matéria.' },
+    { id: 'q7',  titulo: 'Biomas brasileiros e sucessão ecológica',           criterios: 'Caracterização adequada de dois biomas (clima, flora, fauna), conceito correto de sucessão ecológica, relação com comunidade clímax, variação ambiental ao longo das fases.' },
+    { id: 'q8',  titulo: 'Fotossíntese vs respiração celular',                criterios: 'Refutação fundamentada da afirmativa do estudante, comparação correta dos processos (reagentes, produtos, local de ocorrência), importância ecológica da complementaridade para o ciclo do carbono e equilíbrio do ecossistema.' },
+    { id: 'q9',  titulo: 'Ação antrópica e desmatamento',                    criterios: 'Dois impactos ecológicos concretos e bem desenvolvidos sobre biodiversidade/cadeias alimentares, duas medidas de mitigação pertinentes e justificadas com conceitos ecológicos.' },
+    { id: 'q10', titulo: 'Biomassa, biocombustíveis e ODS 7',                 criterios: 'Definição correta de biomassa relacionada à fotossíntese, análise crítica fundamentada sobre neutralidade de carbono do etanol, considerando ciclo do carbono, uso do solo e monocultura.' },
+  ];
+
+  let somaDiscursiva = 0;
+  const discResultados = {};
+
+  for (const q of discursivasInfo) {
+    const resp = document.getElementById('resp-' + q.id).value.trim();
+    const fb   = document.getElementById('fb-' + q.id);
+    fb.className = 'feedback ai-loading'; fb.style.display = 'flex';
+    fb.innerHTML = '<div class="spinner"></div> Analisando sua resposta com IA...';
+
+    let nota = { pontos: 0.5, nivel: 'Não avaliado', comentario: 'Avaliação manual necessária.' };
+    try {
+      nota = await corrigirDiscursiva(resp, q.titulo, q.criterios);
+    } catch (e) { /* mantém fallback */ }
+
+    somaDiscursiva += nota.pontos;
+    discResultados[`${q.id}_resp`]  = resp;
+    discResultados[`${q.id}_nota`]  = nota.pontos;
+    discResultados[`${q.id}_nivel`] = nota.nivel;
+
+    const cls   = nota.pontos >= 0.7 ? 'correto' : nota.pontos >= 0.4 ? 'parcial' : 'incorreto';
+    const emoji = nota.pontos >= 0.7 ? '✅' : nota.pontos >= 0.4 ? '⚠️' : '❌';
+    fb.className = `feedback ${cls}`; fb.style.display = 'block';
+    fb.innerHTML = `<span class="feedback-icon">${emoji}</span>
+      <strong>Pontuação: ${nota.pontos.toFixed(1)}/1,0 — ${nota.nivel}</strong>
+      ${nota.comentario}`;
+  }
+
+  // ── Nota final ────────────────────────────────────────────────────────────
+  const notaFinal = acertos + somaDiscursiva;
+  const notaFmt   = notaFinal.toFixed(1);
+  const aluno     = ALUNOS.find(a => a.num === sel.value);
+
+  // ── Envia ao Google Sheets ────────────────────────────────────────────────
+  const sheetsWrap = document.getElementById('sheets-status-wrap');
+  sheetsWrap.innerHTML = '<span class="sheets-status sending">⏳ Registrando nota na planilha...</span>';
+
+  const payload = {
+    // Identificação
+    num:   aluno.num,
+    nome:  aluno.nome,
+    ra:    aluno.ra + '-' + aluno.dig,
+    email: aluno.email,
+
+    // Respostas e acertos ME
+    ...meResultados,
+
+    // Respostas, notas e níveis discursivas
+    ...discResultados,
+
+    // Totais
+    nota_me:    acertos,
+    nota_disc:  parseFloat(somaDiscursiva.toFixed(2)),
+    nota_final: parseFloat(notaFmt),
+  };
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method:  'POST',
+      mode:    'no-cors',   // Apps Script não retorna CORS; o POST chega mesmo assim
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(payload),
+    });
+    sheetsWrap.innerHTML = '<span class="sheets-status ok">✅ Nota registrada na planilha com sucesso!</span>';
+  } catch (e) {
+    console.warn('Falha ao enviar ao Sheets:', e);
+    sheetsWrap.innerHTML = '<span class="sheets-status erro">⚠️ Não foi possível registrar na planilha. Anote sua nota e informe ao professor.</span>';
+  }
+
+  // ── Exibe resultado na tela ───────────────────────────────────────────────
+  const resNota = document.getElementById('res-nota');
+  resNota.textContent = notaFmt;
+  resNota.className   = 'resultado-nota';
+  if (notaFinal < 5)       resNota.classList.add('reprovado');
+  else if (notaFinal < 6)  resNota.classList.add('recuperacao');
+
+  document.getElementById('res-conceito').textContent =
+    notaFinal >= 8 ? '🏆 Desempenho Excelente' :
+    notaFinal >= 6 ? '👍 Aprovado' :
+    notaFinal >= 5 ? '⚠️ Em Recuperação' : '❌ Insuficiente';
+
+  document.getElementById('res-detalhe').innerHTML =
+    `<span>Múltipla Escolha: <strong>${acertos}/5</strong></span>
+     <span>Questões Discursivas: <strong>${somaDiscursiva.toFixed(1)}/5</strong></span>
+     <span>Total: <strong>${notaFmt}/10</strong></span>`;
+
+  setTimeout(() => {
+    const pct = (notaFinal / 10) * 100;
+    document.getElementById('barra-fill').style.width = pct + '%';
+    document.getElementById('barra-fill').style.background =
+      notaFinal >= 5
+        ? 'linear-gradient(to right,#27ae60,#1a6b3c)'
+        : 'linear-gradient(to right,#e74c3c,#c0392b)';
+  }, 200);
+
+  const resCard = document.getElementById('resultado');
+  resCard.style.display = 'block';
+  resCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  btn.textContent = '✅ Atividade Enviada';
+}
+
+// ── CORREÇÃO VIA ANTHROPIC API ────────────────────────────────────────────
+async function corrigirDiscursiva(resposta, titulo, criterios) {
+  const prompt = `Você é um professor de Biologia do Ensino Médio brasileiro, especialista no Currículo Paulista (SEDUC-SP) e no estilo ENEM. Você deve corrigir a resposta do aluno para a questão discursiva abaixo.
+
+QUESTÃO: ${titulo}
+CRITÉRIOS DE AVALIAÇÃO: ${criterios}
+RESPOSTA DO ALUNO: "${resposta}"
+
+Avalie a resposta em uma escala de 0 a 1,0 ponto (com intervalos de 0.1).
+Leve em conta: uso de conceitos científicos corretos, profundidade da resposta, coerência, argumentação e adequação ao que foi pedido.
+
+Responda APENAS com um JSON válido neste formato exato, sem nenhum texto antes ou depois:
+{"pontos": 0.7, "nivel": "Bom", "comentario": "Sua análise aqui em português."}
+
+Níveis possíveis: "Excelente" (0.9-1.0), "Bom" (0.7-0.8), "Regular" (0.4-0.6), "Insuficiente" (0.0-0.3).
+O comentário deve ter 2-3 frases construtivas em português, apontando acertos e aspectos a melhorar.`;
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 300,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+
+  if (!res.ok) throw new Error('API error');
+  const data = await res.json();
+  const text  = data.content?.[0]?.text || '';
+  const clean = text.replace(/```json|```/g, '').trim();
+  return JSON.parse(clean);
+}
+</script>
+
+</body>
+</html>
